@@ -15,6 +15,11 @@ it, so the interface is designed against real usage rather than a guess.
 Until then, each product implements its own local version of that logic,
 matching the pattern already established in `PoolLeagueWeb`.
 
+The first versioned event contract is
+[`TOURNAMENT_PLAYER_PROFILE_EVENT_V1.md`](TOURNAMENT_PLAYER_PROFILE_EVENT_V1.md).
+It projects only Account-linked player-level Tournament results and does not
+authorize database access, contact transfer, or Production activation.
+
 ## Status
 
 Draft. `PLATFORM_AGENTS.md` is pending final owner review — see its
