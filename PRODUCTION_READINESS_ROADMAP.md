@@ -1,0 +1,201 @@
+# Pocket Rankings production-readiness roadmap
+
+Reviewed 2026-12-21 (America/New_York). This is a development and launch
+gate record for the separate products, with owner-approved hardening locally
+validated. The owner requested a stop for review before the next Owner-access
+runtime phase. It does not authorize deployment, DNS changes, persistent
+Production secrets, payments, real email, or a shared proxy modification.
+
+## Current verified situation
+
+- The shared droplet currently hosts the three existing League environments.
+  A read-only snapshot showed two CPUs, approximately 4 GiB RAM with 2.4 GiB
+  available, and 30 GiB available disk space. There are no separate Account,
+  Tournament or Player Profile workloads running on it. This is a point
+  measurement, not a capacity certification or permission to prune existing
+  images and build cache.
+- The parent and www website return HTTP 200 after redirects. The Account,
+  Player/Profile and Tournament proposed subdomains did not return A/CNAME
+  answers. Email MX, sending SPF/TXT, DMARC and Resend DKIM records exist;
+  this is DNS evidence only, not a verified provider/delivery test.
+- Every separate product retains its own checkout, immutable application
+  image, isolated PostgreSQL database, private network, credentials and backups.
+- The Account email/identity and Tournament player-registration changes,
+  Profile identity handoff, and signed Tournament-to-Profile result projection
+  have draft pull requests and local evidence. A public release is not
+  inferred from an open pull request.
+- Related League work remains outside this roadmap's implementation:
+  [#19](https://github.com/poolleague/PoolLeagueWeb/issues/19) (cross-product
+  rankings frontend), [#194](https://github.com/poolleague/PoolLeagueWeb/issues/194)
+  (League security headers), and
+  [#196](https://github.com/poolleague/PoolLeagueWeb/issues/196) (parent-domain
+  trust surface). They remain open and are not completed by this work.
+
+## Hardening candidates for review
+
+| Product | Draft candidate | Release tests |
+|---|---|---:|
+| Account 0.7.0 | [PR #5](https://github.com/poolleague/PocketRankingsAccount/pull/5) | 36 passed |
+| Player Profile 0.6.0 | [PR #4](https://github.com/poolleague/PocketRankingsPlayerProfile/pull/4) | 48 passed |
+| Tournament 0.10.0 | [PR #4](https://github.com/poolleague/PocketRankingsTournament/pull/4) | 88 passed |
+
+All three candidates passed isolated local Production-mode hosting checks.
+Verified session continuity after app recreation, refusal of spoofed forwarding
+and wrong hosts, separate database readiness during outages and recovery, and
+restoration of protected fictional-data backups. The final private HTTPS
+load delivered and applied 250 signed Tournament events in 125.8 seconds
+with zero failures. Maximum observed Account readiness, Profile directory
+and Tournament readiness response times were 65, 23 and 10 ms respectively.
+Mobile Lighthouse scored 100 in all four categories for the five reviewed
+public screens. The test containers, networks, volumes and temporary
+credentials were removed after validation. These are local fixture results.
+Remote Sandbox capacity, public routing and provider activation remain
+separate launch gates. All three hardening pull requests are drafts stacked
+on their respective preceding feature branches.
+
+
+## Recommended launch sequence
+
+| Step | Scope and acceptance |
+|---|---|
+| 1. Harden hosting | Account 0.7, Player Profile 0.6 and Tournament 0.10 use encrypted persistent, separately scoped session key rings, required stable cryptographic configuration, exact host and proxy trust, no published app/database ports, protected read-only secret files, non-root apps and database-aware readiness. No schema additions. Verify authenticated session recovery, spoofed-header/host refusal, DB outage, migration repeatability, protected backup/restore, bounded cross-product delivery and responsive/accessibility evidence. |
+| 2. Organizer access | Account issues an installation-bound organizer-purpose proof only after verified identity, ready installation ownership/assignment and entitlement checks. Tournament uses existing local role/event/match assignments, a replay-safe local handoff and revocable organizer session. Establish the first Owner explicitly and keep the existing free-player registration purpose separate. Design live access validation so cancellation and revocation immediately deny privileged access; fail closed if Account is unavailable. Approve the detailed schema, UI, permission and testing phase before coding. |
+| 3. Privacy completion | Account's queued privacy requests gain a signed delivery/acknowledgement worker, retry/dead-letter and operational alerting; Tournament and Profile prove anonymization/erasure, suppression and recovery replay. League remains a separate planned consumer. Claim completion only when every in-scope target acknowledges. |
+| 4. Public front door | Website owns product discovery, Account signup, pricing/entitlement entry and customer-safe link routing to isolated products. Complete parent-domain trust and accessibility requirements; privacy/legal copy, brand and policy require owner review. |
+| 5. Private Sandbox | Freeze exact commits and images after passing applicable local checks. Allocate only the authorized private workloads, prove host capacity without affecting League, use independent secret directories, protected backups, dedicated app-only proxy networks, isolated PostgreSQL, fictional email and no public DNS. Run exact candidate end-to-end and release gates. |
+| 6. Activate | After passing Sandbox, approve exact production hostnames, immutable image, settings, keys, controlled rotation, provider sender/account and operational ownership. Route the public names without exposing internal integration routes or databases. Release production access only after post-deployment smoke and recovery evidence. |
+| 7. Automated purchases | Separate paid-entitlement/Stripe webhook, coupon and refund workflows; automated provisioning and customer setup, bounded failure handling, 61-day retention and evidenced deletion. Payment/test-mode work and any live charge, cloud resource, secret or DNS activation follow the separately approved phase. |
+
+The first useful public launch can be a controlled, no-real-charge beta,
+subject to the documented entitlement policy and a separate owner decision.
+Paid isolated Tournament installations and custom names require the
+provisioning and billing workflow, not manual changes for every customer.
+
+## Proposed next runtime phase — first Tournament Owner access
+
+For owner review before implementation. The initial scope is the installation
+Owner, with Tournament's existing delegated role/assignment model preserved
+for the separately reviewed invitation/role-management phase.
+
+- Account: add an owner-only organizer connection purpose distinct from
+  free player registration. Resolve an exact, ready installation and its
+  separate configured organizer callback from the registry. Require a
+  current verified Account identity, exact installation ownership and a
+  current Tournament entitlement. Do not grant organizer entitlement on
+  free-player signup or assume one installation's purchase covers another.
+  Issue a five-minute installation/audience/purpose-bound proof in a form body.
+- Account: add an additive organizer callback field and per-installation
+  public-key registry with validity/revocation. Implement a private
+  read-only organizer-access endpoint verifying a short-lived, body-bound
+  installation-specific RSA request proof. Each privileged access check
+  confirms ready installation, ownership and unexpired entitlement against
+  Account; no stale entitlement cache or public entitlement endpoint.
+  Tournament keeps the private check-signing key separate from result
+  projection keys. Public Profile/Tournament reads and existing player
+  sessions do not require an organizer access check.
+- Tournament: create an additive migration for hashed short-lived
+  one-time organizer connection state and revocable product-local organizer
+  sessions, using existing local-account/link/role and consumed-handoff
+  contracts. On successful proof, atomically establish or reuse only the
+  matching first Owner and record an audit. A conflicting Owner identity
+  fails closed; ownership transfer is separate. Revalidate the local
+  account/role/session and Account decision on privileged organizer
+  access. Account outage/cancellation/revocation denies organizer access.
+  Free-player sessions never gain organizer roles or query the access endpoint.
+- UI: show an Organizer sign-in link and local sign-out; preserve existing
+  Owner operations, player registration and role policy boundaries. Display
+  clear neutral unavailable/expired-entitlement guidance without exposing
+  account state or accepting client-supplied callbacks. Add Help, access
+  navigation and current release/version documents.
+- Migration/recovery: additive idempotent Account and Tournament changes
+  with schema inventories, local protected restore and forward-recovery
+  review. Keep session/proof/key material isolated, preserve existing
+  competition data and do not delete a live session/key ledger as rollback.
+- Validation: exact installation/owner/entitlement, wrong purpose/audience,
+  source key/tamper/expiry, concurrent replay, CSRF, duplicate first-Owner,
+  player-to-organizer denial, cancellation/revocation and Account outage,
+  role and event/match permission negatives. Test private TLS,
+  app recreation and session expiry, mobile/desktop organizer workflows,
+  accessibility and Lighthouse, bounded organizer-access performance/load,
+  schema/backup/restore and candidate CI. Fixtures only; no real provider,
+  DNS, Production secret generation or host changes in this phase without
+  separate approvals.
+
+Proposed development versions after the hosting candidate: Account 0.8.0
+and Tournament 0.11.0. The actual implementation, version and validation
+inventory are subject to owner approval of this phase.
+
+## Routing, cost and migration plan
+
+Recommended proposed public names for owner review:
+
+- `pocketrankings.com`: independent Website public front door.
+- `account.pocketrankings.com`: shared Account signup/login.
+- `player.pocketrankings.com`: shared Player Profile directory and sign-in.
+- `tournament.pocketrankings.com`: tournament discovery and entry.
+- `<reserved-slug>.tournament.pocketrankings.com`: isolated Tournament
+  installation selected only from the approved ready installation registry.
+
+Do not configure a wildcard route to an arbitrary container based on
+unsanitized browser host text. Slug uniqueness and ownership are durable;
+the registry and validated provisioning executor determine the exact
+installation route. A paid custom name is just a reserved installation slug,
+never a separate customer source branch, build or database credential reuse.
+
+The present shared proxy owns ports 80/443 and is operated with League.
+Coordinating a new routed application network and hostname requires an
+approved proxy change through the owner/League agent. Do not edit or reload
+that proxy from a separate product task. Each proxy-to-app connection uses its
+own dedicated network and one trusted address; cross-product backend calls
+use an explicitly approved private gateway. Both database networks remain
+internal and inaccessible from the gateway. Do not publish an internal event
+or privacy endpoint through the public host.
+
+Cloudflare's standard Universal SSL on a full DNS zone covers the apex and
+first-level names. The desired nested Tournament wildcard requires a
+separate certificate strategy. A DNS-only nested wildcard with a
+Let's Encrypt DNS-01 certificate is a possible no-new-subscription design,
+but it changes the edge security model because traffic reaches the origin.
+An expanded proxied edge-certificate plan may have a provider cost.
+Confirm the actual Cloudflare zone and selected certificate strategy with
+the owner before changing DNS or creating any provider credential. Do not
+assume the first-level wildcard covers nested names.
+
+References: [Cloudflare Universal SSL limitations](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/),
+[Let's Encrypt DNS-01 challenge](https://letsencrypt.org/docs/challenge-types/),
+[Caddy wildcard HTTPS](https://caddyserver.com/docs/automatic-https#wildcard-certificates).
+
+Initially use the current droplet only after a separately approved capacity
+review. Confirm resource peak headroom during League's representative activity
+and run the new product workload in a private bounded validation rather than
+assuming an idle snapshot represents a play night. Record disk/backup growth,
+memory and CPU contention, latency and restart behavior before public access.
+If growth requires additional capacity, move the individual immutable
+product stack, database, backups, secret inventory and approved ingress
+destination as a unit; keep Account and Profile IDs and product contracts
+stable. Never move League as a collateral step or automatically expand a paid
+droplet.
+
+## Owner decisions still needed for live launch
+
+- Exact public/Sandbox hostnames and proxy coordination method.
+- Security and secret custody owners, stable signing key/certificate
+  management and rotation, operational alert recipient, access review,
+  incident response and recovery targets.
+- PostgreSQL least-privilege migration/runtime role separation. The current
+  disposable fixtures use their product-local bootstrap database role for
+  application-managed migrations. Before public launch, approve and prove
+  the narrower migration and runtime ownership/permission design.
+- Real email provider credentials, verified sender/return path, delivery and
+  suppression testing, receiving workflow and approved contact/privacy policy.
+- Organizer entitlement and first-Owner handoff, privacy acknowledgement,
+  account recovery abuse controls and final public security/header review.
+- Terms, privacy and retention/legal-hold policy, moderation, support and
+  payment/refund/coupon handling. Tags and public releases follow separate
+  approval.
+
+Use the individual product `docs/PRODUCTION_HOSTING.md`,
+`docs/TESTING.md` and `docs/CURRENT_RELEASE_HANDOFF.md` for exact
+candidate evidence, resource ownership, key file settings and recovery
+instructions. The roadmap records the outstanding work rather than
+certifying any incomplete control.
