@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-22 (America/New_York). This is a development and launch
 gate record for the separate products, with owner-approved hardening locally
-validated, followed by approved Tournament Owner access and local acceptance.
+validated, followed by approved Tournament Owner access and privacy delivery local acceptance.
 These development candidates do not authorize deployment, DNS changes, persistent
 Production secrets, payments, real email, or a shared proxy modification.
 
@@ -77,9 +77,43 @@ removed. The exact product handoffs record image identity and validation.
 
 The approved phase is implemented and remains disabled until the private
 gateway, registry and keys are provisioned under a separate validated
-deployment. The next proposed runtime phase is privacy dispatch and verified
-acknowledgement for Tournament and Player Profile. Any League target remains
-pending, and no cross-product completion is claimed prematurely.
+deployment. The following privacy delivery phase is now implemented and
+locally validated. League targets remain pending.
+
+
+## Privacy delivery candidates
+
+| Product | Draft pull request | Release tests |
+|---|---|---:|
+| Account 0.9.0 | [PR #7](https://github.com/poolleague/PocketRankingsAccount/pull/7) | 55 passed |
+| Player Profile 0.7.0 | [PR #5](https://github.com/poolleague/PocketRankingsPlayerProfile/pull/5) | 50 passed |
+| Tournament 0.12.0 | [PR #6](https://github.com/poolleague/PocketRankingsTournament/pull/6) | 102 passed |
+
+The isolated local Production-mode fixture used one Account, one Profile
+and two independent Tournament installations. Verified actual irreversible opt-out,
+concurrent first request, separate registration and Profile sign-in, anonymization
+and aggregate deletion, revoked player sessions, future-result suppression,
+signed wrong-purpose/installation/person and receipt refusal, outage/retry,
+expired lease recovery, dead-letter at the eighth attempt and controlled
+requeue. Replayed completed directives to restored pre-erasure Profile and
+Tournament databases. Final protected backups matched all four inventories.
+Newly discovered unconfigured installations remain pending and the private
+aggregate status returns 503 for operator attention. League remains pending.
+
+A 20-request/60-receipt local load completed in 40.4 seconds with zero failures.
+Maximum observed readiness responses were Account 32.8 ms, Profile 28.3 ms,
+and Tournament 25.4 and 19.8 ms. The authenticated consent/status pages passed
+keyboard and desktop/mobile layout checks. Lighthouse Performance,
+Accessibility and Best Practices were 100, SEO was 90 for an authenticated
+page without meta description. Temporary fixture resources were removed.
+These are local results; private server capacity and live routing remain
+separate gates.
+
+The owner requested a stop for review after completing privacy delivery.
+The proposed Website/catalog phase is pending approval, including the
+independent front door, explicit ready-installation listing, $5.99 intro offer,
+no-charge checkout and coupon entry. Actual automated paid provisioning,
+Stripe, real email and public activation remain subsequent owner decisions.
 
 
 ## Recommended launch sequence
@@ -216,7 +250,7 @@ droplet.
   the narrower migration and runtime ownership/permission design.
 - Real email provider credentials, verified sender/return path, delivery and
   suppression testing, receiving workflow and approved contact/privacy policy.
-- Private Organizer activation, privacy acknowledgement,
+- Private Organizer activation, privacy delivery activation and League acknowledgement,
   account recovery abuse controls and final public security/header review.
 - Terms, privacy and retention/legal-hold policy, moderation, support and
   payment/refund/coupon handling. Tags and public releases follow separate
