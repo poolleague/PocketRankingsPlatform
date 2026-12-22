@@ -1,9 +1,9 @@
 # Pocket Rankings production-readiness roadmap
 
-Reviewed 2026-12-21 (America/New_York). This is a development and launch
+Reviewed 2026-12-22 (America/New_York). This is a development and launch
 gate record for the separate products, with owner-approved hardening locally
-validated. The owner requested a stop for review before the next Owner-access
-runtime phase. It does not authorize deployment, DNS changes, persistent
+validated, followed by approved Tournament Owner access and local acceptance.
+These development candidates do not authorize deployment, DNS changes, persistent
 Production secrets, payments, real email, or a shared proxy modification.
 
 ## Current verified situation
@@ -54,6 +54,34 @@ separate launch gates. All three hardening pull requests are drafts stacked
 on their respective preceding feature branches.
 
 
+## Tournament Owner access candidates
+
+| Product | Draft pull request | Release tests |
+|---|---|---:|
+| Account 0.8.0 | [PR #6](https://github.com/poolleague/PocketRankingsAccount/pull/6) | 48 passed |
+| Tournament 0.11.0 | [PR #5](https://github.com/poolleague/PocketRankingsTournament/pull/5) | 100 passed |
+
+Both candidates passed the local private Production-mode gate. Browser-bound
+Organizer sign-in, concurrent replay refusal, exact Owner and installation,
+current live decision, cancellation, revoked key/generation, outage denial,
+local logout and session expiry all passed. A real verified Owner created a
+private event and competition and opened registration; a separate free
+player registered in an actual phone browser and was refused Organizer
+reads and writes. The browser tested 1440x900, 390x844 and 844x390 with no
+overflow or script errors, and the mobile menu worked from the keyboard.
+Lighthouse reported 100 in every scored category on sign-in and authenticated
+dashboard. A final fifty-request protected load completed with zero
+failures, median 12.6 ms and maximum 38.5 ms. Mode-0600 database backups
+restored with matching contents; fictional resources and temporary keys were
+removed. The exact product handoffs record image identity and validation.
+
+The approved phase is implemented and remains disabled until the private
+gateway, registry and keys are provisioned under a separate validated
+deployment. The next proposed runtime phase is privacy dispatch and verified
+acknowledgement for Tournament and Player Profile. Any League target remains
+pending, and no cross-product completion is claimed prematurely.
+
+
 ## Recommended launch sequence
 
 | Step | Scope and acceptance |
@@ -71,9 +99,9 @@ subject to the documented entitlement policy and a separate owner decision.
 Paid isolated Tournament installations and custom names require the
 provisioning and billing workflow, not manual changes for every customer.
 
-## Proposed next runtime phase — first Tournament Owner access
+## Implemented first Tournament Owner access
 
-For owner review before implementation. The initial scope is the installation
+The owner approved this phase. The implemented scope is the installation
 Owner, with Tournament's existing delegated role/assignment model preserved
 for the separately reviewed invitation/role-management phase.
 
@@ -121,9 +149,9 @@ for the separately reviewed invitation/role-management phase.
   DNS, Production secret generation or host changes in this phase without
   separate approvals.
 
-Proposed development versions after the hosting candidate: Account 0.8.0
-and Tournament 0.11.0. The actual implementation, version and validation
-inventory are subject to owner approval of this phase.
+Implemented development versions: Account 0.8.0 and Tournament 0.11.0.
+The review branches and local validation evidence are linked above.
+Delegated access and private activation remain separate launch gates.
 
 ## Routing, cost and migration plan
 
@@ -188,7 +216,7 @@ droplet.
   the narrower migration and runtime ownership/permission design.
 - Real email provider credentials, verified sender/return path, delivery and
   suppression testing, receiving workflow and approved contact/privacy policy.
-- Organizer entitlement and first-Owner handoff, privacy acknowledgement,
+- Private Organizer activation, privacy acknowledgement,
   account recovery abuse controls and final public security/header review.
 - Terms, privacy and retention/legal-hold policy, moderation, support and
   payment/refund/coupon handling. Tags and public releases follow separate
