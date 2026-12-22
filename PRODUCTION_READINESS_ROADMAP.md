@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-22 (America/New_York). This is a development and launch
 gate record for the separate products, with owner-approved hardening locally
-validated, followed by approved Tournament Owner access and privacy delivery local acceptance.
+validated, followed by approved Tournament Owner access, privacy delivery and Website public catalog local acceptance.
 These development candidates do not authorize deployment, DNS changes, persistent
 Production secrets, payments, real email, or a shared proxy modification.
 
@@ -109,13 +109,37 @@ page without meta description. Temporary fixture resources were removed.
 These are local results; private server capacity and live routing remain
 separate gates.
 
-The owner requested a stop for review after completing privacy delivery.
-The proposed Website/catalog phase is pending approval, including the
-independent front door, explicit ready-installation listing, $5.99 intro offer,
-no-charge checkout and coupon entry. Actual automated paid provisioning,
-Stripe, real email and public activation remain subsequent owner decisions.
+## Website and Tournament catalog candidates
 
+| Product | Draft pull request | Release tests |
+|---|---|---:|
+| Account 0.10.0 | [PR #8](https://github.com/poolleague/PocketRankingsAccount/pull/8) | 70 passed |
+| Website 0.1.0 | [PR #1](https://github.com/poolleague/PocketRankingsWeb/pull/1) | 14 passed |
 
+An independent responsive Website now connects visitors to Account registration
+and login, Player Profile, existing League discovery and an explicit Owner-managed
+public Tournament directory. The fixed introductory $5.99 monthly offer and
+optional coupon entry use a no-charge preview; Website holds no identity,
+payment or entitlement state. Account protects listing eligibility and consent,
+validates the exact installed HTTPS origin and exposes only slug, title and
+public URL.
+
+The four isolated Production-mode products passed actual Account migration
+from 0.9.0, default-private installation preservation, Owner authorization,
+eligibility/withdrawal, CSRF, audit, pagination, browser navigation, checkout
+tampering, key-ring restart, Account outage and protected backup/restore.
+All six public Website pages and listing management passed 1440x900, 390x844
+and 844x390. Final mobile Lighthouse results for the home, catalog, pricing
+and checkout reached 100 in all four standard categories. The 100-request
+read load at concurrency eight had zero failures, 17ms median, 47ms p95 and
+51ms maximum. Temporary fixture resources were removed. These are local
+observations, and public routing, actual paid provisioning, live billing,
+real email and remote capacity remain separate gates.
+
+The owner approved migration/runtime role separation and private Sandbox
+certification as the next launch gate, dependent on a fresh read-only host
+capacity assessment. No League repo, shared proxy, public DNS or Production
+credential changes are authorized.
 ## Recommended launch sequence
 
 | Step | Scope and acceptance |
