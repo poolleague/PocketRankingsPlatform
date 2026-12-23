@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-22 (America/New_York). This is a development and launch
 gate record for the separate products, with owner-approved hardening locally
-validated, followed by approved Tournament Owner access, privacy delivery and Website public catalog local acceptance.
+validated, followed by approved Tournament Owner access, privacy delivery, Website public catalog, and least-privilege private remote Sandbox acceptance.
 These development candidates do not authorize deployment, DNS changes, persistent
 Production secrets, payments, real email, or a shared proxy modification.
 
@@ -114,7 +114,7 @@ separate gates.
 | Product | Draft pull request | Release tests |
 |---|---|---:|
 | Account 0.10.0 | [PR #8](https://github.com/poolleague/PocketRankingsAccount/pull/8) | 70 passed |
-| Website 0.1.0 | [PR #1](https://github.com/poolleague/PocketRankingsWeb/pull/1) | 14 passed |
+| Website 0.1.0 | [PR #1](https://github.com/poolleague/PocketRankingsWeb/pull/1) | 15 passed |
 
 An independent responsive Website now connects visitors to Account registration
 and login, Player Profile, existing League discovery and an explicit Owner-managed
@@ -136,10 +136,56 @@ read load at concurrency eight had zero failures, 17ms median, 47ms p95 and
 observations, and public routing, actual paid provisioning, live billing,
 real email and remote capacity remain separate gates.
 
-The owner approved migration/runtime role separation and private Sandbox
-certification as the next launch gate, dependent on a fresh read-only host
-capacity assessment. No League repo, shared proxy, public DNS or Production
-credential changes are authorized.
+## Least-privilege and private Sandbox candidates
+
+| Product | Draft pull request | Release tests |
+|---|---|---:|
+| Account 0.11.0 | [PR #9](https://github.com/poolleague/PocketRankingsAccount/pull/9) | 74 passed |
+| Player Profile 0.8.0 | [PR #6](https://github.com/poolleague/PocketRankingsPlayerProfile/pull/6) | 54 passed |
+| Tournament 0.13.0 | [PR #7](https://github.com/poolleague/PocketRankingsTournament/pull/7) | 106 passed |
+| Website 0.1.0 | [PR #1](https://github.com/poolleague/PocketRankingsWeb/pull/1) | 15 passed |
+
+The approved phase separates migration/bootstrap credentials from the normal
+application runtime. Each isolated PostgreSQL installation has a non-superuser
+migration owner, explicit runtime DML grants and a migration-owned version
+marker. Runtime refuses elevated roles, schema ownership and extra database
+CONNECT access. The one-shot services handle schema and grants before normal
+hosting, and the corrected production manifest waits for private TCP rather
+than socket-only PostgreSQL readiness. A flaky signature tampering test was
+made deterministic without changing the production verifier.
+
+The disposable local predecessor upgrade preserved existing fictional
+Account, Profile and Tournament records. Fresh private remote stacks ran
+on the existing droplet with independent ingress, databases and temporary
+keys plus a separate loopback-only proxy. Actual Owner setup, Account and
+Profile sign-in, phone registration, catalog listing, signed erasure and
+two acknowledgements succeeded. Restricted runtime DDL, role and recovery
+database access were denied. Three protected remote backups restored with
+matching representative inventories. Account database outage correctly
+degraded only dependent functionality and recovered after restart.
+
+Resource certification used 160 MiB per app, 128 MiB per database and 80 MiB
+for the proxy (1,104 MiB steady-state combined limit). Admission had 2,448 MiB
+available, and minimum sampled headroom during rehearsal was 2,023 MiB.
+At concurrency six the remote loopback directory read test completed 60/60,
+median 291 ms, p95 1,397 ms, max 1,596 ms. The separate tunneled client
+test completed 60/60, median 327 ms, p95 545 ms, max 1,279 ms. Initial cold
+catalog and Organizer access failed closed and succeeded after warm-up.
+Final public cold-start and capacity checks remain required with the actual
+Production settings. These bounded observations are not an estimate of
+maximum customer throughput.
+
+Representative mobile Lighthouse scores were 100 in Performance,
+Accessibility, Best Practices and SEO for Website directory, Account login,
+Player Profile directory and Tournament home. The populated Website
+catalog label-in-name issue was fixed and re-audited successfully. Actual
+browser checks covered desktop and two mobile orientations.
+
+All temporary local/remote stacks, volumes, keys, backup files, and dedicated
+remote routes were removed. The shared host had 2,433 MiB available after
+cleanup; all seven existing League containers were up. The private path and
+listener were absent. Public routing, live provider activation, payment/
+coupon/refund and automated provisioning remain independent launch decisions.
 ## Recommended launch sequence
 
 | Step | Scope and acceptance |
@@ -268,10 +314,9 @@ droplet.
 - Security and secret custody owners, stable signing key/certificate
   management and rotation, operational alert recipient, access review,
   incident response and recovery targets.
-- PostgreSQL least-privilege migration/runtime role separation. The current
-  disposable fixtures use their product-local bootstrap database role for
-  application-managed migrations. Before public launch, approve and prove
-  the narrower migration and runtime ownership/permission design.
+- Provision the already validated separate PostgreSQL migration/runtime
+  roles and protected recovery procedure under the exact approved public
+  installation and its Production credentials.
 - Real email provider credentials, verified sender/return path, delivery and
   suppression testing, receiving workflow and approved contact/privacy policy.
 - Private Organizer activation, privacy delivery activation and League acknowledgement,
