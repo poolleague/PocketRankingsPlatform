@@ -199,6 +199,21 @@ Local isolated Production-mode acceptance verified predecessor data preservation
 
 The next scoped development milestone is an actual isolated Tournament provisioning executor, with immutable candidate images, per-installation network/database/secrets, health and authenticated owner checks, bounded retries, rollback, backup and retention recovery. The current worker is dry-run only. Actual Stripe test-account acceptance, external delivery, exact changed-candidate remote certification, operational alerting, Production credentials, public DNS/routing and live activation require their applicable separate approvals. No League work is included in this milestone.
 
+## Supported .NET 10 LTS runtime candidates
+
+| Product | Draft pull request | Release tests |
+|---|---|---:|
+| Account 0.12.1 | [PR #11](https://github.com/poolleague/PocketRankingsAccount/pull/11) | 90 passed |
+| Player Profile 0.8.1 | [PR #7](https://github.com/poolleague/PocketRankingsPlayerProfile/pull/7) | 54 passed |
+| Tournament 0.13.1 | [PR #8](https://github.com/poolleague/PocketRankingsTournament/pull/8) | 106 passed |
+| Website 0.2.1 | [PR #3](https://github.com/poolleague/PocketRankingsWeb/pull/3) | 15 passed |
+
+All application and test projects, CI and independent Linux images target .NET 10 LTS. SDK 10.0.405 ran all 265 Release tests and the exact app images use ASP.NET Core and .NET 10.0.16. The existing dependency set is unchanged. The current .NET 10 LTS lifecycle ends November 14, 2028 ([Microsoft support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)). The official Linux images and SDK have no commercial runtime license fee. New paid dependencies, subscriptions or infrastructure require explicit owner approval.
+
+The local private rehearsal started the .NET 8 predecessors with a fictional verified Account, paid test order, signed Player Profile handoff and Organizer-created private event. Protected 0600 pre/post backups restored into separate runtime-denied databases. The schema did not change, and release markers advanced through the existing migration entrypoint. Predecessor rollback and repeat forward migration preserved records, Account/Profile/Organizer authenticated cookies and Website antiforgery state. Fresh .NET 10 signed Profile and Organizer handoffs, simulated checkout/cancellation, spoofed-HTTPS denial, missing CSRF, private path refusal, and Account DB outage/recovery all passed.
+
+Representative desktop/portrait/landscape browser workflows passed. Account login, Player Profile directory, Tournament directory and Website checkout each scored 100 across Performance, Accessibility, Best Practices and SEO in mobile Lighthouse. The bounded local catalog load at concurrency six passed 60/60, median 12.7 ms, p95 28.1 ms, max 29.6 ms. These are local fictional observations. All resources and temporary keys were removed after the rehearsal. The prior remote Sandbox certification applies to its earlier exact images; the new four-product .NET 10 candidate still requires remote certification and public activation approval before launch. League was outside the upgrade scope.
+
 ## Recommended launch sequence
 
 | Step | Scope and acceptance |
