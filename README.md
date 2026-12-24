@@ -28,3 +28,7 @@ public discovery, and deferred owner decisions.
 
 Draft. `PLATFORM_AGENTS.md` is pending final owner review — see its
 "Status" line and Section 10 (Open Items) before treating it as final.
+
+## Local Tournament provisioning
+
+The [fixture executor runbook](provisioning/README.md) describes how an approved Account purchase can provision an isolated Tournament, validate its backup and expose it through a dedicated loopback gateway. It introduces no paid dependency and uses fictional fixture configuration.
