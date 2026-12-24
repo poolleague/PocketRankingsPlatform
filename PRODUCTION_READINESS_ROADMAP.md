@@ -186,6 +186,19 @@ remote routes were removed. The shared host had 2,433 MiB available after
 cleanup; all seven existing League containers were up. The private path and
 listener were absent. Public routing, live provider activation, payment/
 coupon/refund and automated provisioning remain independent launch decisions.
+## Automated billing and provisioning-plan candidates
+
+| Product | Draft pull request | Release tests |
+|---|---|---:|
+| Account 0.12.0 | [PR #10](https://github.com/poolleague/PocketRankingsAccount/pull/10) | 90 passed |
+| Website 0.2.0 | [PR #2](https://github.com/poolleague/PocketRankingsWeb/pull/2) | 15 passed |
+
+The authorized payment workflow uses a $5.99 USD monthly introductory plan, a test-mode Stripe-compatible provider and deterministic fixture, one-time first-invoice coupon reservation, verified provider snapshots, exact per-installation paid periods, customer cancellation and audited Admin full invoice refunds. Account owns protected billing records. The Website offers a fixed link to authenticated Account billing. The runtime remains restricted through registry functions and scoped grants. The durable worker validates unique custom subdomain names and isolated provisioning plans. Expired, cancelled and refunded installations enter a 61-day retention workflow and legal holds block deletion eligibility.
+
+Local isolated Production-mode acceptance verified predecessor data preservation, restricted database roles, protected pre/post backup restores, idempotent migrations, concurrent coupon capacity and payment confirmation, independent subscription expiry, legacy entitlement compatibility, audit and retention, fail-closed DB outage and recovery. Desktop, mobile portrait and landscape workflows passed. Lighthouse checkout scored 100 in all four categories; private billing and Admin scored 100 Performance, Accessibility and Best Practices, with SEO 60 because they disallow indexing. The fictional bounded catalog load passed 60/60, median 10 ms, p95 25 ms, max 32 ms.
+
+The next scoped development milestone is an actual isolated Tournament provisioning executor, with immutable candidate images, per-installation network/database/secrets, health and authenticated owner checks, bounded retries, rollback, backup and retention recovery. The current worker is dry-run only. Actual Stripe test-account acceptance, external delivery, exact changed-candidate remote certification, operational alerting, Production credentials, public DNS/routing and live activation require their applicable separate approvals. No League work is included in this milestone.
+
 ## Recommended launch sequence
 
 | Step | Scope and acceptance |
