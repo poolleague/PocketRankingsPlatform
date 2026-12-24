@@ -1,0 +1,20 @@
+name: Validate provisioning contract
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  provisioning-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: provisioning
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B -m unittest -v

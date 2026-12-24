@@ -358,3 +358,13 @@ Use the individual product `docs/PRODUCTION_HOSTING.md`,
 candidate evidence, resource ownership, key file settings and recovery
 instructions. The roadmap records the outstanding work rather than
 certifying any incomplete control.
+
+## Isolated Tournament executor candidate
+
+Account 0.13.0 and the separate fixture executor deliver automated installation setup on a local Docker host. Account leases only currently paid exact installations. The executor creates unique PostgreSQL roles and volumes, network, protected keys, backups and a gated loopback route, using the immutable Tournament 0.13.1 image. The shared League proxy, public DNS and provider accounts are outside this scope. The executor introduces no paid dependency or automatic cloud allocation.
+
+The local rehearsal preserved predecessor dry-run order state and recovered protected pre/post Account archives. Two independently authenticated Tournament Owners provisioned isolated installations and the first Owner created a private event. The 101 Account Release tests and four executor contract tests passed. The local job tests denied unsigned, altered, replayed, expired and out-of-order requests, permitted one concurrent claim, enforced capacity and five-attempt retry limits, and proved a verified Administrator can recover exhausted work. Catalog listing required Owner opt-in. A cancellation race invalidated its lease; canceling a ready subscription immediately denied the public route and removed the catalog entry, then stopped its application. A protected retained archive restored the original event. Legal holds prevented deletion eligibility, and later eligibility preserved all resources.
+
+The final private gateway correctly returned 503 during Account database outage and recovered on restart. Representative desktop, portrait and landscape browser and keyboard checks passed. Mobile Lighthouse Performance, Accessibility and Best Practices scored 100 on billing and the Tournament directory. SEO scored 60 for the private noindex billing page and 100 for the directory. Final local gated reads completed 60/60 at concurrency six with 8.2 ms median, 18.9 ms p95 and 26.5 ms maximum.
+
+The executor remains fixture-only. Exact remote Sandbox verification with the Linux host permissions and capacity envelope, live provider testing, off-host backup policy, public routing and Production promotion still require separate approval. See the provisioning runbook for admission, failure handling and recovery.
