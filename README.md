@@ -20,6 +20,10 @@ The first versioned event contract is
 It projects only Account-linked player-level Tournament results and does not
 authorize database access, contact transfer, or Production activation.
 
+See [PRODUCTION_READINESS_ROADMAP.md](PRODUCTION_READINESS_ROADMAP.md)
+for the separately gated product launch sequence, hosting isolation,
+public discovery, and deferred owner decisions.
+
 ## Status
 
 Draft. `PLATFORM_AGENTS.md` is pending final owner review — see its
